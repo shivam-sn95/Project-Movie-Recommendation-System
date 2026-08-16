@@ -1,0 +1,55 @@
+Movie Recommendation System 2.0
+
+WorkFlow
+1. read movies from movies.xlsx
+2. user enter a movie
+3. if movie present in database it return similar list of movies with it other wise return movie not present in database
+
+
+Overall Flow
+
+Excel File
+      │
+      ▼
+SQLite Database (movies.db)
+      │
+      ▼
+Read Data using SQL
+      │
+      ▼
+DataFrame
+      │
+      ▼
+Combine Features
+(genre + director + cast + keywords)
+      │
+      ▼
+TF-IDF Vectorizer
+      │
+      ▼
+Cosine Similarity Matrix
+      │
+      ▼
+User enters movie name
+      │
+      ▼
+Find its similarity scores
+      │
+      ▼
+Return Top 5 Movies
+
+
+Task
+A. file conversion
+1. Read the movies.csv file
+2. convert into db(movies.db)
+3. close
+
+B. Calculate similarity in the db
+1. read all movies in movies.db
+2. combine the comparision features (genre, plot, director)
+3. convert text into number and Calculate similarity
+4. take input from user to find similar movie in db
+5. if not present return movie not found
+6. if present list the top 5 similar movies excluding the movie itself
+7. print the recommendation
